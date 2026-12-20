@@ -108,7 +108,7 @@ QuizForgeAI uses the Google Gemini API to generate questions.
 Your website will be available at:
 
 ```text
-https://YOUR-USERNAME.github.io/QuizForgeAI/
+https://0xabishek.github.io/QuizForgeAI/
 ```
 
 ## 📸 Application Pages
