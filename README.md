@@ -49,7 +49,7 @@ QuizForgeAI/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/QuizForgeAI.git
+git clone https://github.com/0xabishek/QuizForgeAI.git
 ```
 
 ### 2. Open the project
