@@ -1,104 +1,152 @@
-# QuizForgeAI
+# QuizForgeAI – AI-Powered MCQ Generator
 
-A responsive AI-powered MCQ generator built with **HTML, CSS, and vanilla JavaScript**, using the Google Gemini REST API. Designed to deploy as a static site on GitHub Pages.
+QuizForgeAI is an AI-powered Multiple Choice Question (MCQ) Generator Web Application that uses **Google Gemini AI** to generate customized quizzes based on user-provided topics.
 
-## Features
+Create quizzes for learning, practice, assessments, and programming education with automatically generated questions, answer options, correct answers, and explanations.
 
-- Generate 5, 10, 15, or 20 multiple-choice questions from a topic or pasted study notes.
-- Choose difficulty and target audience.
-- One-question-at-a-time quiz flow with progress tracking.
-- Instant answer feedback and explanations.
-- Score summary, answer review, retry, JSON export, and print / Save as PDF.
-- Responsive dark dashboard UI.
-- No build tools, framework, or backend required for the direct-API version.
+## 🚀 Features
 
-## Important API-key warning
+- 🤖 **AI-Powered Question Generation** – Generate MCQs using Google Gemini AI.
+- 📚 **Custom Topics** – Enter any subject, topic, or learning material.
+- 🔢 **Flexible Question Count** – Choose the number of questions.
+- 🎯 **Difficulty Levels** – Easy, Medium, and Hard.
+- 💻 **Coding Questions** – Supports programming-related questions with formatted code snippets.
+- 📝 **Multiple-Choice Answers** – Four answer options for each question.
+- ✅ **Answer Explanations** – Understand why an answer is correct.
+- 📊 **Quiz Results** – View scores and review correct and incorrect answers.
+- 📄 **Export Results** – Download quiz results as JSON or print/save as PDF.
+- 🎨 **Modern Dashboard** – Responsive interface with attractive styling and animations.
+- 🔐 **User API Key** – Users provide their own Google Gemini API key.
 
-This version uses **direct browser-to-Gemini API calls**, as selected for this project. That means the API key is visible to the browser while the app is in use and can be inspected by users through developer tools/network requests. The key is stored in `sessionStorage`, not in the repository, but session storage does **not** make a browser key secret.
+## 🛠️ Technologies Used
 
-**Do not use a personal, unrestricted, or billing-sensitive API key on a public website.** For a public production deployment, use a backend proxy (for example, a Cloudflare Worker) and store the Gemini key as a server-side secret. GitHub Pages itself is static hosting and cannot keep secrets.
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive design |
+| JavaScript (ES6+) | Application functionality |
+| Google Gemini API | AI-powered question generation |
+| Web Crypto API | Browser-side cryptographic operations |
+| GitHub Pages | Static website hosting |
 
-Google also advises against exposing API keys in client-side applications:
-https://ai.google.dev/gemini-api/docs/api-key
+## 📁 Project Structure
 
-## 1. Get a Gemini API key
+```text
+QuizForgeAI/
+│
+├── index.html
+├── quiz.html
+├── result.html
+├── styles.css
+├── app.js
+├── README.md
+├── LICENSE
+└── .gitignore
+```
 
-1. Open [Google AI Studio](https://aistudio.google.com/app/apikey).
-2. Create or select a project and create an API key.
-3. Keep the key private. Do not paste it into `app.js`, `index.html`, `config.js`, or any committed file.
+## ⚙️ Getting Started
 
-Gemini API usage, availability, quotas, and pricing are controlled by Google and may change:
-https://ai.google.dev/gemini-api/docs
+### 1. Clone the repository
 
-## 2. Run locally
+```bash
+git clone https://github.com/YOUR-USERNAME/QuizForgeAI.git
+```
 
-You can open `index.html` directly in a modern browser. If your browser blocks local-file requests, use a simple local static server.
-
-With Python installed:
+### 2. Open the project
 
 ```bash
 cd QuizForgeAI
+```
+
+### 3. Run locally
+
+You can use Python's built-in HTTP server:
+
+```bash
 python -m http.server 5500
 ```
 
-Then open:
+Open your browser:
 
 ```text
 http://localhost:5500
 ```
 
-Click the gear icon in the top-right corner, paste your Gemini API key, confirm the model ID, and save. The default model ID is `gemini-2.5-flash`; change it in Settings if your account uses a different supported model.
+You can also use the VS Code Live Server extension.
 
-## 3. Deploy to GitHub Pages (free for public repositories)
+## 🔑 Gemini API Configuration
 
-1. Create a new public repository named `QuizForgeAI` on GitHub.
-2. Upload `index.html`, `quiz.html`, `result.html`, `styles.css`, `app.js`, `README.md`, and `.gitignore` to the repository root.
-3. Open the repository's **Settings** tab.
-4. Select **Pages** in the left sidebar.
-5. Under **Build and deployment**, choose **Deploy from a branch**.
-6. Select branch **main** and folder **/(root)**, then click **Save**.
-7. Wait for the deployment to finish. Your project site URL will look like:
+QuizForgeAI uses the Google Gemini API to generate questions.
 
-   `https://YOUR-GITHUB-USERNAME.github.io/QuizForgeAI/`
+1. Visit [Google AI Studio](https://aistudio.google.com/).
+2. Sign in with your Google account.
+3. Create your own Gemini API key.
+4. Open QuizForgeAI.
+5. Open Gemini Configuration.
+6. Enter your API key.
+7. Select the Gemini model.
+8. Save your settings and start generating quizzes.
 
-GitHub's official guide: https://docs.github.com/en/pages/getting-started-with-github-pages
+**Important Security Notice:**
 
-## 4. Use the app
+- Each user should use their own Gemini API key.
+- Never publish API keys in GitHub repositories.
+- Direct browser API requests can expose keys to browser inspection and scripts running on the page.
+- Browser-side encryption does not guarantee complete API key protection.
+- Use a trusted server-side proxy for stronger protection in public production deployments.
 
-1. Visit the deployed website (`index.html` is the setup page).
-2. Select the gear icon and enter your Gemini API key.
-3. Enter a topic or paste study notes.
-4. Choose question count, difficulty, and audience.
-5. Select **Generate my quiz**.
-6. Answer each question, read the explanation, and view your score.
-7. Export your quiz as JSON or print/save the results as PDF.
+## 🌐 Deployment with GitHub Pages
 
-## Troubleshooting
+1. Push your project files to your GitHub repository.
+2. Open the repository on GitHub.
+3. Navigate to **Settings → Pages**.
+4. Under Build and deployment, select **Deploy from a branch**.
+5. Select the `main` branch.
+6. Select the `/ (root)` folder.
+7. Click **Save**.
 
-- **401 / 403:** Check the API key, project, API access, and restrictions.
-- **404 model not found:** Check the model ID in Settings and confirm it is available to your API key.
-- **429:** You may have reached a rate or quota limit. Review your Google AI Studio / Gemini API usage and quota.
-- **Failed to fetch / CORS:** Confirm that the API endpoint is reachable and that your browser/network is not blocking Google API requests.
-- **No questions returned:** Try a shorter, more specific topic or smaller pasted notes.
-
-## Project structure
+Your website will be available at:
 
 ```text
-QuizForgeAI/
-├── index.html       # Quiz setup page
-├── quiz.html        # Question-by-question quiz page
-├── result.html      # Final score and answer review page
-├── styles.css
-├── app.js
-├── README.md
-└── .gitignore
+https://YOUR-USERNAME.github.io/QuizForgeAI/
 ```
 
-## Production recommendation
+## 📸 Application Pages
 
-For a public-facing app, switch to a server-side proxy. The browser should call your proxy endpoint; the proxy should read the Gemini key from a server-side secret and forward the request to Gemini. Never put the Gemini secret in GitHub Pages source files.
+| Page | Description |
+|---|---|
+| `index.html` | Quiz setup and Gemini configuration |
+| `quiz.html` | Interactive quiz interface |
+| `result.html` | Quiz score and answer review |
 
+## 🔮 Future Enhancements
 
-## Coding question display
+- More AI model integrations.
+- Additional programming languages.
+- Improved quiz analytics.
+- User accounts and quiz history.
+- Secure backend API integration.
+- Custom quiz export formats.
 
-- Coding questions can include a formatted, read-only code or pseudocode block inside the question; students still answer using the four MCQ options.
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome!
+
+1. Fork this repository.
+2. Create a new feature branch.
+3. Commit your changes.
+4. Submit a Pull Request.
+
+## 📄 License
+
+This project is licensed under the MIT License. See the `LICENSE` file for details.
+
+## 👨‍💻 Developer
+
+**Created by ABISHEK V**
+
+---
+
+⭐ If you find QuizForgeAI useful, consider giving this repository a star on GitHub!
+
+**QuizForgeAI – Create Smarter Quizzes with AI.**
