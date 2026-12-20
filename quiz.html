@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="QuizForgeAI — AI-powered multiple-choice quizzes.">
+  <title>QuizForgeAI — Take Your Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="QuizForgeAI home">
+      <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+      <span>QuizForge<span class="brand-ai">AI</span></span>
+    </a>
+    <nav class="top-actions"><span class="status-pill"><i></i> Gemini powered</span><a class="text-button" href="index.html">← New quiz</a></nav>
+  </header>
+  <main class="shell page-shell">
+<section id="quizSection" class="quiz-section" aria-live="polite">
+      <div class="section-heading quiz-heading">
+        <div><div class="eyebrow">YOUR QUIZ IS READY</div><h2 id="quizTitle">Knowledge check</h2></div>
+        <button class="text-button" id="newQuizBtn">← Create another</button>
+      </div>
+      <div class="quiz-layout">
+        <div class="quiz-main">
+          <div class="quiz-progress-card">
+            <div class="progress-meta"><span id="progressText">QUESTION 1 OF 5</span><span id="progressPercent">20%</span></div>
+            <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+            <div class="question-meta"><span class="difficulty-tag" id="difficultyTag">MEDIUM</span><span id="questionNumber">Question 01</span></div>
+            <h3 id="questionText"></h3>
+            <div id="questionCode"></div>
+            <div id="optionsList" class="options-list"></div>
+            <div id="feedbackBox" class="feedback-box hidden"></div>
+            <div class="quiz-controls">
+              <button class="secondary-button" id="prevBtn" disabled>← Previous</button>
+              <button class="primary-button next-button" id="nextBtn" disabled>Next question →</button>
+            </div>
+          </div>
+        </div>
+        <aside class="quiz-aside">
+          <div class="score-card">
+            <div class="score-icon">◎</div><span class="aside-label">YOUR PROGRESS</span>
+            <div class="score-number" id="scoreNumber">0<span> / 5</span></div>
+            <p>Correct answers</p>
+            <div class="mini-progress"><div id="scoreBar"></div></div>
+          </div>
+          <div class="tip-card"><span class="tip-spark">✦</span><b>Learning tip</b><p>Read each explanation, even when you get the answer right. That's where deeper understanding happens.</p></div>
+        </aside>
+      </div>
+    </section>
+    <footer class="footer footer-centered"><span>© <span id="year"></span> QuizForgeAI</span><span>Created by <b>ABISHEK V</b></span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

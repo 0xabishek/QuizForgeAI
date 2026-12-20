@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="QuizForgeAI — AI-powered multiple-choice quizzes.">
+  <title>QuizForgeAI — Quiz Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="QuizForgeAI home">
+      <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+      <span>QuizForge<span class="brand-ai">AI</span></span>
+    </a>
+    <nav class="top-actions"><span class="status-pill"><i></i> Gemini powered</span></nav>
+  </header>
+  <main class="shell page-shell">
+<section id="resultSection" class="result-section" aria-live="polite">
+      <div class="result-card">
+        <div class="result-icon">🏆</div><div class="eyebrow">QUIZ COMPLETED</div>
+        <h2 id="resultHeading">Nice work!</h2><p id="resultMessage">Here's how you did.</p>
+        <div class="result-score" id="finalScore">0/5</div>
+        <div class="result-actions"><button class="primary-button" id="retryBtn">↻ Try again</button><button class="secondary-button" id="newQuizBtn">＋ New quiz</button><button class="secondary-button" id="exportBtn">↓ Export JSON</button><button class="secondary-button" id="printBtn">Print / Save PDF</button></div>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+    <footer class="footer footer-centered"><span>© <span id="year"></span> QuizForgeAI</span><span>Created by <b>ABISHEK V</b></span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

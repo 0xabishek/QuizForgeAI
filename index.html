@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="QuizForgeAI — generate, practice, and export AI-powered multiple-choice quizzes.">
+  <title>QuizForgeAI — Create a Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="QuizForgeAI home">
+      <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+      <span>QuizForge<span class="brand-ai">AI</span></span>
+    </a>
+    <nav class="top-actions">
+      <span class="status-pill"><i></i> Gemini powered</span>
+      <button class="icon-button" id="settingsBtn" aria-label="API settings" title="API settings">⚙</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="sparkle">✦</span> YOUR PERSONAL AI QUIZ STUDIO</div>
+        <h1>Turn what you learn<br>into <span class="gradient-text">what you know.</span></h1>
+        <p>Create focused multiple-choice quizzes from any topic or study material. Practice smarter with instant explanations.</p>
+        <div class="hero-trust"><span>✦ AI-generated questions</span><span>↗ Instant feedback</span><span>↓ Export anywhere</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="floating-card card-back"><span class="mini-icon">✦</span><b>Smart learning</b><small>One question at a time</small></div>
+        <div class="brain-orb"><div class="orb-core">Q</div><span class="orb-dot dot-a"></span><span class="orb-dot dot-b"></span><span class="orb-dot dot-c"></span></div>
+        <div class="floating-card card-front"><span class="check-bubble">✓</span><b>Knowledge unlocked</b><small>Your next big idea starts here</small></div>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace">
+      <div class="section-heading">
+        <div><div class="eyebrow">LET'S GET STARTED</div><h2>Build your quiz</h2></div>
+        <span class="step-label"><span>01</span> SETUP</span>
+      </div>
+
+      <form id="quizForm" class="setup-card">
+        <div class="field">
+          <label for="participantName">Your name <span class="optional">OPTIONAL</span></label>
+          <input id="participantName" name="participantName" maxlength="80" placeholder="e.g. Alex Morgan" autocomplete="name">
+        </div>
+        <div class="field">
+          <div class="label-row"><label for="topic">What do you want to learn?</label><span class="required">REQUIRED</span></div>
+          <textarea id="topic" name="topic" rows="5" maxlength="12000" required placeholder="Enter a topic (e.g. Python loops, human anatomy, world history) or paste your notes / study material here..."></textarea>
+          <div class="textarea-footer"><span>Be specific for more relevant questions.</span><span id="charCount">0 / 12,000</span></div>
+        </div>
+        <div class="settings-grid">
+          <div class="field">
+            <label for="audience">Target audience</label>
+            <div class="select-wrap"><select id="audience"><option>School</option><option selected>College</option><option>University</option><option>Professional</option><option>General</option></select><span>⌄</span></div>
+          </div>
+          <div class="field">
+            <label for="difficulty">Difficulty</label>
+            <div class="select-wrap"><select id="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select><span>⌄</span></div>
+          </div>
+          <div class="field">
+            <label for="questionCount">Number of questions</label>
+            <div class="select-wrap"><input id="questionCount" min="1" max="100" value="0" placeholder="Enter number of questions"/></div>
+          </div>
+        </div>
+        <button class="primary-button generate-button" id="generateBtn" type="submit">
+          <span class="button-icon">✦</span><span id="generateLabel">Generate my quiz</span><span class="button-arrow">→</span>
+        </button>
+        <p class="privacy-note"><span>◇</span> Your topic and API key are sent directly from your browser to Google Gemini. Your key is kept only in this browser session.</p>
+      </form>
+    </section>
+
+
+
+    <footer class="footer footer-centered"><span>© <span id="year"></span> QuizForgeAI</span><span>Created by <b>ABISHEK V</b></span></footer>
+  </main>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog" class="dialog-close-row"><span class="eyebrow">GEMINI CONFIGURATION</span><button class="icon-button" aria-label="Close">×</button></form>
+    <h2>Connect your AI</h2><p class="dialog-description">Add your Gemini API key to start generating quizzes. It is stored in session storage and cleared when this browser tab session ends.If you don't know how to get a Gemini API key, <a class="text-button" href="https://youtu.be/sbAUQ5qlCgA?si=5GUsT2B_sM_rbegg">Watch this Video</a> Thank you!</p>
+    <div class="field"><label for="apiKey">Gemini API key</label><input id="apiKey" type="password" autocomplete="off" placeholder="Paste your Google AI Studio API key"></div>
+    <div class="field"><label for="modelName">Gemini model</label><input id="modelName" value="gemini-3.5-flash-lite" spellcheck="false"></div>
+    <p class="warning-note">⚠ Your Gemini API key is used directly in your browser to generate quizzes. Other scripts running on this page or browser inspection may expose your key. Use a restricted API key and never share it with anyone. Your key is kept in memory and is not intentionally saved permanently.</p>
+    <div class="dialog-actions"><button class="secondary-button" id="clearKeyBtn" type="button">Clear key</button><button class="primary-button" id="saveSettingsBtn" type="button">Save settings</button></div>
+    <p id="settingsStatus" class="settings-status" role="status"></p>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
